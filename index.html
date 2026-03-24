@@ -1,1 +1,415 @@
-hello, world!
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>梦游天姥吟留别 — 李白</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;600;700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f5f0e8;
+    --accent: #8b4513;
+    --gold: #c9a84c;
+    --mist: rgba(139, 69, 19, 0.08);
+    --seal-red: #c23b22;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .bg-texture {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(201, 168, 76, 0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(139, 69, 19, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 90%, rgba(26, 26, 46, 0.03) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .mountain-scene {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 45vh;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.12;
+  }
+
+  .mountain-scene svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 40px 100px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+  }
+
+  .ornament-top {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 30px;
+  }
+
+  .title-main {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+    color: var(--ink);
+    letter-spacing: 0.15em;
+    line-height: 1.4;
+    margin-bottom: 16px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+  }
+
+  .author {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.15rem;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    font-weight: 600;
+    position: relative;
+    display: inline-block;
+  }
+
+  .author::before,
+  .author::after {
+    content: '◆';
+    font-size: 0.5rem;
+    vertical-align: middle;
+    margin: 0 12px;
+    color: var(--gold);
+  }
+
+  .dynasty {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.9rem;
+    color: #888;
+    letter-spacing: 0.25em;
+    margin-top: 8px;
+  }
+
+  .ornament-bottom {
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+    margin: 28px auto 0;
+  }
+
+  .seal {
+    position: absolute;
+    right: -20px;
+    top: 10px;
+    width: 56px;
+    height: 56px;
+    border: 2.5px solid var(--seal-red);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-12deg);
+    opacity: 0.7;
+    font-family: 'Ma Shan Zheng', cursive;
+    color: var(--seal-red);
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    line-height: 1.1;
+  }
+
+  .poem-body {
+    position: relative;
+  }
+
+  .section {
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease forwards;
+  }
+
+  .section:nth-child(1) { animation-delay: 0.3s; }
+  .section:nth-child(2) { animation-delay: 0.6s; }
+  .section:nth-child(3) { animation-delay: 0.9s; }
+  .section:nth-child(4) { animation-delay: 1.2s; }
+  .section:nth-child(5) { animation-delay: 1.5s; }
+
+  @keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .verse-line {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+    line-height: 2.4;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-align: justify;
+    position: relative;
+    padding-left: 2em;
+    text-indent: -2em;
+  }
+
+  .verse-line::first-letter {
+    font-size: 1.05em;
+  }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 36px 0;
+    gap: 16px;
+  }
+
+  .section-divider .dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .section-divider .line {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .highlight {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .couplet {
+    display: flex;
+    gap: 2em;
+    justify-content: center;
+    margin: 8px 0;
+  }
+
+  .couplet .verse-line {
+    padding-left: 0;
+    text-indent: 0;
+    text-align: center;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 80px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(139, 69, 19, 0.15);
+  }
+
+  .footer-note {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.85rem;
+    color: #999;
+    letter-spacing: 0.1em;
+    line-height: 1.8;
+  }
+
+  .cloud {
+    position: fixed;
+    border-radius: 50%;
+    background: rgba(139, 69, 19, 0.02);
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .cloud-1 {
+    width: 400px; height: 200px;
+    top: 10%; left: -5%;
+    animation: cloudDrift 25s ease-in-out infinite;
+  }
+
+  .cloud-2 {
+    width: 300px; height: 150px;
+    top: 40%; right: -8%;
+    animation: cloudDrift 30s ease-in-out infinite reverse;
+  }
+
+  .cloud-3 {
+    width: 350px; height: 180px;
+    bottom: 20%; left: 10%;
+    animation: cloudDrift 20s ease-in-out infinite;
+    animation-delay: -8s;
+  }
+
+  @keyframes cloudDrift {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(30px) translateY(-15px); }
+  }
+
+  .vertical-text {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 0.9rem;
+    color: rgba(139, 69, 19, 0.12);
+    letter-spacing: 0.5em;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  @media (max-width: 768px) {
+    .container { padding: 40px 24px 80px; }
+    .seal { display: none; }
+    .vertical-text { display: none; }
+    .couplet { flex-direction: column; gap: 0; }
+    .couplet .verse-line { text-align: justify; padding-left: 2em; text-indent: -2em; }
+  }
+
+  @media (max-width: 480px) {
+    .container { padding: 30px 16px 60px; }
+    .verse-line { line-height: 2.2; }
+  }
+
+  ::selection {
+    background: rgba(201, 168, 76, 0.3);
+    color: var(--ink);
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-texture"></div>
+
+<div class="cloud cloud-1"></div>
+<div class="cloud cloud-2"></div>
+<div class="cloud cloud-3"></div>
+
+<div class="vertical-text">天姥连天向天横</div>
+
+<div class="mountain-scene">
+  <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 400 L0 280 Q120 180 240 220 Q360 140 480 200 Q560 120 680 180 Q780 80 900 160 Q1020 100 1100 140 Q1200 60 1300 130 Q1380 90 1440 120 L1440 400Z" fill="#1a1a2e" opacity="0.3"/>
+    <path d="M0 400 L0 320 Q160 240 320 280 Q440 200 560 260 Q680 180 800 240 Q920 160 1040 220 Q1160 180 1280 200 Q1360 170 1440 190 L1440 400Z" fill="#1a1a2e" opacity="0.2"/>
+    <path d="M0 400 L0 350 Q200 300 400 330 Q600 280 800 320 Q1000 290 1200 310 Q1340 290 1440 300 L1440 400Z" fill="#1a1a2e" opacity="0.1"/>
+  </svg>
+</div>
+
+<div class="container">
+
+  <header>
+    <div class="ornament-top"></div>
+    <h1 class="title-main">梦游天姥吟留别</h1>
+    <div class="dynasty">〔 唐 〕</div>
+    <div class="author">李白</div>
+    <div class="ornament-bottom"></div>
+    <div class="seal">太白</div>
+  </header>
+
+  <div class="poem-body">
+
+    <div class="section">
+      <p class="verse-line">海客谈瀛洲，烟涛微茫信难求；</p>
+      <p class="verse-line">越人语天姥，云霞明灭或可睹。</p>
+      <p class="verse-line">天姥连天向天横，势拔五岳掩赤城。</p>
+      <p class="verse-line">天台四万八千丈，对此欲倒东南倾。</p>
+    </div>
+
+    <div class="section-divider">
+      <span class="line"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="line"></span>
+    </div>
+
+    <div class="section">
+      <p class="verse-line">我欲因之梦吴越，一夜飞度镜湖月。</p>
+      <p class="verse-line">湖月照我影，送我至剡溪。</p>
+      <p class="verse-line">谢公宿处今尚在，渌水荡漾清猿啼。</p>
+      <p class="verse-line">脚著谢公屐，身登青云梯。</p>
+      <p class="verse-line">半壁见海日，空中闻天鸡。</p>
+      <p class="verse-line">千岩万转路不定，迷花倚石忽已暝。</p>
+      <p class="verse-line">熊咆龙吟殷岩泉，栗深林兮惊层巅。</p>
+      <p class="verse-line">云青青兮欲雨，水澹澹兮生烟。</p>
+    </div>
+
+    <div class="section-divider">
+      <span class="line"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="line"></span>
+    </div>
+
+    <div class="section">
+      <p class="verse-line">列缺霹雳，丘峦崩摧。</p>
+      <p class="verse-line">洞天石扉，訇然中开。</p>
+      <p class="verse-line">青冥浩荡不见底，日月照耀金银台。</p>
+      <p class="verse-line">霓为衣兮风为马，云之君兮纷纷而来下。</p>
+      <p class="verse-line">虎鼓瑟兮鸾回车，仙之人兮列如麻。</p>
+      <p class="verse-line">忽魂悸以魄动，恍惊起而长嗟。</p>
+      <p class="verse-line">惟觉时之枕席，失向来之烟霞。</p>
+    </div>
+
+    <div class="section-divider">
+      <span class="line"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="line"></span>
+    </div>
+
+    <div class="section">
+      <p class="verse-line">世间行乐亦如此，古来万事东流水。</p>
+      <p class="verse-line">别君去兮何时还？且放白鹿青崖间，须行即骑访名山。</p>
+      <p class="verse-line highlight" style="font-size:clamp(1.15rem,2.5vw,1.35rem); margin-top:12px;">安能摧眉折腰事权贵，使我不得开心颜！</p>
+    </div>
+
+  </div>
+
+  <footer>
+    <p class="footer-note">
+      此诗作于唐玄宗天宝四载（745年），李白被排挤出长安后<br>
+      东游越中，临别赠友之作，是其浪漫主义代表诗篇
+    </p>
+  </footer>
+
+</div>
+
+<script>
+(function() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationPlayState = 'running';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.section').forEach(el => {
+    observer.observe(el);
+  });
+})();
+</script>
+
+</body>
+</html>
